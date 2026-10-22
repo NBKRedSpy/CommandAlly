@@ -13,7 +13,7 @@ namespace CommandAlly.Patches.AccessBackpack
     /// Adds the ability to open follower Ally backpacks further than 1 cell distance.
     /// </summary>
     [HarmonyPatch(typeof(PlayerInteractionSystem), nameof(PlayerInteractionSystem.CanOpenAllyInventory))]
-    public class MonsterInspectWindow_TryShowBackpackWarning
+    public class PlayerInteractionSystem_CanOpenAllyInventory_Patch
     {
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
@@ -46,7 +46,7 @@ namespace CommandAlly.Patches.AccessBackpack
                 .ThrowIfNotMatch("Did not find The IsAdjacent call")
                 .RemoveInstruction()
                 .Insert(
-                    CodeInstruction.Call(typeof(MonsterInspectWindow_TryShowBackpackWarning), nameof(IsNearby),
+                    CodeInstruction.Call(typeof(PlayerInteractionSystem_CanOpenAllyInventory_Patch), nameof(IsNearby),
                         new[] { typeof(CellPosition).MakeByRefType(), typeof(CellPosition) })       
                 )
                 .InstructionEnumeration();
